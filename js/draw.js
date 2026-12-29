@@ -571,6 +571,7 @@ ctx.textAlign='left';
 ctx.globalAlpha=1;
 }
 }
+const soulRib=new DPFx.Ribbon(14);
 function draw(){
 const rs=cv.width/W;
 ctx.setTransform(rs,0,0,rs,0,0);
@@ -607,6 +608,8 @@ if(Duel.on)drawDuelContent();
 else drawContent();
 if(state==='dodge'){
 drawBullets();
+soulRib.push(soul.x,soul.y);
+soulRib.draw(ctx,9,blueNow?'#5aa0ff':'#ff5a6e',0.55);
 if(hurtT<=0||Math.floor(t*20)%2===0)heart(soul.x,soul.y,blueNow);
 drawJoystick();
 }
@@ -614,5 +617,7 @@ if(Duel.on)drawDuelHud();
 else drawHud();
 }
 if(sk)ctx.restore();
+if(state!=='dodge')soulRib.clear();
+else if(hurtT>0.75)DPFx.blur(ctx,soul.x*rs,soul.y*rs,(hurtT-0.75)*0.16);
 drawOverlayInfo();
 }
