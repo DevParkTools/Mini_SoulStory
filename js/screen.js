@@ -16,9 +16,9 @@ cv.height=H*m;
 ctx.imageSmoothingEnabled=true;
 ctx.imageSmoothingQuality='high';
 }
-bgScale=dpr;
-bgc.width=Math.round(innerWidth*dpr);
-bgc.height=Math.round(innerHeight*dpr);
+bgScale=Math.min(1,dpr);
+bgc.width=Math.round(innerWidth*bgScale);
+bgc.height=Math.round(innerHeight*bgScale);
 bgNeed=innerWidth-W*s>2||innerHeight-H*s>2;
 cv.style.width=Math.floor(W*s)+'px';
 cv.style.height=Math.floor(H*s)+'px';
