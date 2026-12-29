@@ -577,11 +577,6 @@ const rs=cv.width/W;
 ctx.setTransform(rs,0,0,rs,0,0);
 ctx.fillStyle='#000';
 ctx.fillRect(0,0,W,H);
-const sk=state==='dodge'&&phase2;
-if(sk){
-ctx.save();
-ctx.translate(Math.round((Math.random()-0.5)*5),Math.round((Math.random()-0.5)*5));
-}
 if(state==='title')drawTitle();
 else if(state==='slots')drawSlots();
 else if(state==='name')drawName();
@@ -616,8 +611,6 @@ drawJoystick();
 if(Duel.on)drawDuelHud();
 else drawHud();
 }
-if(sk)ctx.restore();
 if(state!=='dodge')soulRib.clear();
-else if(hurtT>0.75)DPFx.blur(ctx,soul.x*rs,soul.y*rs,(hurtT-0.75)*0.16);
 drawOverlayInfo();
 }
