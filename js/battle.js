@@ -80,6 +80,7 @@ storyText(arr,resumeWorld);
 }
 }
 function curPat(){
+if(Duel.on)return vPat;
 const pl=phase2&&cur.pat2?cur.pat2:cur.pat;
 return pl[turn%pl.length];
 }
@@ -236,7 +237,7 @@ if(soul.y<box.y+m)soul.y=box.y+m;
 if(soul.y>box.y+box.h-m)soul.y=box.y+box.h-m;
 dodgeT+=dt;
 spawnT-=dt;
-const sm=Math.min(1.8,cur.sm+turn*0.08+(phase2?0.15:0));
+const sm=Duel.on?vSm:Math.min(1.8,cur.sm+turn*0.08+(phase2?0.15:0));
 const id=curPat();
 if(dodgeT>=0&&dodgeT<cur.dur-1&&spawnT<=0){
 if(id===0){
@@ -304,7 +305,7 @@ if(b.x<-30||b.x>W+30||b.y<-30||b.y>H+30){b.a=false;continue;}
 if(hurtT<=0){
 const ddx=b.x-soul.x,ddy=b.y-soul.y,rr=b.r+soul.r-2;
 if(ddx*ddx+ddy*ddy<rr*rr){
-hp-=cur.dmg;
+hp-=Duel.on?V_DMG:cur.dmg;
 hurtT=1;
 sfx('hurt');
 }
@@ -312,6 +313,7 @@ sfx('hurt');
 }
 if(hp<=0){
 hp=0;
+if(Duel.on){vDefended();return;}
 clearBullets();
 stick.a=false;
 state='dead';
@@ -320,6 +322,7 @@ sfx('lose');
 return;
 }
 if(dodgeT>=cur.dur){
+if(Duel.on){vDefended();return;}
 clearBullets();
 stick.a=false;
 turn++;

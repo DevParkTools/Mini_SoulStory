@@ -9,7 +9,8 @@ sfx('select');
 if(state!=='title'){
 settingsOpen=false;
 stick.a=false;
-toTitle();
+if(Duel.on)Duel.mp.leave();
+else toTitle();
 }
 }else settingsOpen=false;
 }
@@ -38,6 +39,8 @@ if(!hit(p,SETP.x,SETP.y,SETP.w,SETP.h))settingsOpen=false;
 }
 function press(a){
 if(settingsOpen){settingsPress(a);return;}
+if(Duel.menu)return;
+if(Duel.on){vPress(a);return;}
 const ui=state==='title'||state==='slots'||state==='menu'||state==='sub'||state==='name'||state==='shop';
 if(ui){
 if(a==='u'||a==='d'||a==='l'||a==='r')sfx('move');
@@ -206,6 +209,7 @@ stick.a=false;
 return;
 }
 lastX=p.x;lastY=p.y;dragging=true;
+if(Duel.on&&state!=='dodge'){vPointer(p);return;}
 if(state==='title'){
 for(let i=0;i<2;i++){
 if(hit(p,220,310+i*46,200,40)){tSel=i;press('ok');return;}

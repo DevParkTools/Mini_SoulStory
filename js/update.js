@@ -3,10 +3,10 @@ t+=dt;
 if(saveT>0)saveT-=dt;
 pickBgm();
 setBgm(wantName,wantShift);
-if(settingsOpen)return;
+if(settingsOpen&&!Duel.on)return;
 if(bannerT>0)bannerT-=dt;
 if(btnFlash>0)btnFlash-=dt;
-if(state!=='title'&&state!=='slots'&&state!=='end'&&state!=='dead')playTime+=dt;
+if(state!=='title'&&state!=='slots'&&state!=='end'&&state!=='dead'&&!Duel.on)playTime+=dt;
 const k=Math.min(1,dt*12);
 box.x+=(boxT.x-box.x)*k;
 box.y+=(boxT.y-box.y)*k;
@@ -16,6 +16,11 @@ if(hurtT>0)hurtT-=dt;
 if(shake>0)shake-=dt;
 if(hpShow>0)hpShow-=dt;
 if(dmgT>0)dmgT-=dt;
+if(Duel.on){
+if(!Duel.live)return;
+stepDuel(dt);
+if(!Duel.live)return;
+}
 if(state==='story'){
 if(story.i<story.lines.length&&story.ch<story.lines[story.i].length)story.ch+=dt*30;
 }else if((state==='talk'||state==='wtalk')&&talk&&talk.i<talk.text.length){

@@ -626,18 +626,20 @@ ctx.fillRect(30,30,100,156);
 ctx.fillRect(510,40,100,146);
 ctx.fillStyle='#ffd98a';
 ctx.fillRect(270,0,100,8);
-drawEnemy(cur.kind,320,120,5,mercy,shake>0);
+drawEnemy(state==='vpick'||state==='vaim'?enemies[vPick].kind:cur.kind,320,120,5,mercy,shake>0);
 drawEnemyBar();
 drawDmgPop();
 drawBubble();
 drawBox();
-drawContent();
+if(Duel.on)drawDuelContent();
+else drawContent();
 if(state==='dodge'){
 drawBullets();
 if(hurtT<=0||Math.floor(t*20)%2===0)heart(soul.x,soul.y,blueNow);
 drawJoystick();
 }
-drawHud();
+if(Duel.on)drawDuelHud();
+else drawHud();
 }
 if(sk)ctx.restore();
 drawOverlayInfo();
