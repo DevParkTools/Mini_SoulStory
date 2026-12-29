@@ -192,7 +192,7 @@ game:'Mini_SoulStory',title:'층간소음 맞대결',desc:'소음을 골라 윗�
 theme:{accent:'#ffd98a',accentInk:'#2a1f4a',bg:'#1c1738',ink:'#fff8e0',line:'#ffd98a'},
 launcher:{text:'대전하기',css:'left:calc(env(safe-area-inset-left,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 12px)',when:()=>state==='title'&&!settingsOpen},
 prepare(m){
-settingsOpen=false;
+DPSettings.close();
 maxHp=V_HP;hp=V_HP;foeHp=V_HP;vSentHp=V_HP;
 vRound=0;vLast=-1;vPick=0;vSentRound=0;foeDone=0;
 foeQueue.r=0;foeQueue.d=null;foeThrow=null;
@@ -221,4 +221,4 @@ if(Number.isInteger(d.e)){foeDone=d.e;vCheck();}
 end(r){clearBullets();stick.a=false;sfx(r.win===false?'lose':'win');},
 exit(){stage=0;hp=maxHp;toTitle();}
 });
-DPRotate.button({css:'left:122px;top:15px',when:()=>!Duel.on&&!Duel.menu&&(state==='title'||settingsOpen)});
+DPRotate.button({css:'left:122px;top:15px',when:()=>!Duel.on&&!Duel.menu&&!settingsOpen&&state==='title'});

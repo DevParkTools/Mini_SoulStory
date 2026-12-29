@@ -27,5 +27,5 @@ let dodgeT=0,spawnT=0,ringA=0;
 let tSel=0,slotSel=0,ovOpen=false,ovMode='main',ovOpts=[],ovSel=0;
 let slotIdx=0,stage=0,results=[0,0,0,0,0],ending='',playTime=0,cur=enemies[0];
 let got={},near=null,wcool=0,encT=0,bannerT=0,blipCi=0,curZone=0;
-let settingsOpen=false,setSel=0;
+let settingsOpen=false;
 let dragging=false,lastX=0,lastY=0,lastTime=0;

@@ -8,7 +8,7 @@ return;
 }
 function fit(){
 const s=Math.min(innerWidth/W,innerHeight/H);
-const dpr=window.devicePixelRatio||1;
+const dpr=DPQuality.ratio;
 const m=Math.min(6,Math.max(1,Math.ceil(s*dpr)));
 if(cv.width!==W*m){
 cv.width=W*m;
@@ -25,4 +25,5 @@ cv.style.height=Math.floor(H*s)+'px';
 cv.style.imageRendering='auto';
 }
 addEventListener('resize',fit);
+DPQuality.onChange(fit);
 fit();

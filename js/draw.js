@@ -550,33 +550,6 @@ setF(14);
 ctx.textAlign='left';
 ctx.fillText('설정',x+30,y+19);
 }
-function drawSettings(){
-ctx.fillStyle='rgba(0,0,0,0.6)';
-ctx.fillRect(0,0,W,H);
-ctx.fillStyle='#000';
-ctx.fillRect(SETP.x,SETP.y,SETP.w,SETP.h);
-ctx.strokeStyle='#fff';
-ctx.lineWidth=4;
-ctx.strokeRect(SETP.x,SETP.y,SETP.w,SETP.h);
-ctx.textAlign='center';
-ctx.fillStyle='#fff';
-setF(22);
-ctx.fillText('설정',320,SETP.y+34);
-const labels=[muted?'소리 : 끔':'소리 : 켬','볼륨 : '+VOL_NAMES[vol],'타이틀로 나가기','닫기'];
-for(let i=0;i<4;i++){
-const iy=SETP.y+54+i*44;
-const active=setSel===i;
-const disabled=i===2&&state==='title';
-ctx.fillStyle=disabled?'#666':(active?'#ff0':'#fff');
-setF(22);
-ctx.fillText(labels[i],320,iy+27);
-if(active)heart(SETP.x+46,iy+19);
-}
-ctx.fillStyle='#888';
-setF(14);
-ctx.fillText('진행은 마지막 저장 시점까지 유지됩니다',320,SETP.y+SETP.h-14);
-ctx.textAlign='left';
-}
 function drawOverlayInfo(){
 drawSetBtn();
 if(isTouch&&innerHeight>innerWidth*1.15&&(state==='world'||state==='title')){
@@ -597,7 +570,6 @@ ctx.fillText(saveMsg,632,50);
 ctx.textAlign='left';
 ctx.globalAlpha=1;
 }
-if(settingsOpen)drawSettings();
 }
 function draw(){
 const rs=cv.width/W;

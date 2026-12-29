@@ -22,9 +22,7 @@ const PW=7,PH=5;
 const JOY={x:96,y:404,r:52};
 const BTN_A={x:556,y:404,r:40};
 const SETB={x:556,y:4,w:80,h:28};
-const SETP={x:150,y:70,w:340,h:262};
 const VOLS=[0.15,0.35,0.6];
-const VOL_NAMES=['낮음','보통','높음'];
 const fontCache={};
 function setF(px){
 let f=fontCache[px];

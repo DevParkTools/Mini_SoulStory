@@ -1,44 +1,5 @@
-function settingsChoose(){
-if(setSel===0)toggleMute();
-else if(setSel===1){
-vol=(vol+1)%3;
-applyVol();
-saveCfg();
-sfx('select');
-}else if(setSel===2){
-if(state!=='title'){
-settingsOpen=false;
-stick.a=false;
-if(Duel.on)Duel.mp.leave();
-else toTitle();
-}
-}else settingsOpen=false;
-}
-function settingsPress(a){
-if(a==='u')setSel=(setSel+3)%4;
-else if(a==='d')setSel=(setSel+1)%4;
-else if(a==='no')settingsOpen=false;
-else if(a==='l'||a==='r'){
-if(setSel===1){
-vol=(vol+(a==='r'?1:2))%3;
-applyVol();
-saveCfg();
-sfx('move');
-}
-}else if(a==='ok')settingsChoose();
-}
-function settingsPointer(p){
-for(let i=0;i<4;i++){
-if(hit(p,SETP.x+20,SETP.y+54+i*44,SETP.w-40,38)){
-setSel=i;
-settingsChoose();
-return;
-}
-}
-if(!hit(p,SETP.x,SETP.y,SETP.w,SETP.h))settingsOpen=false;
-}
 function press(a){
-if(settingsOpen){settingsPress(a);return;}
+if(settingsOpen)return;
 if(Duel.menu)return;
 if(Duel.on){vPress(a);return;}
 const ui=state==='title'||state==='slots'||state==='menu'||state==='sub'||state==='name'||state==='shop';
@@ -94,7 +55,7 @@ if(story.i>=story.lines.length)story.cb();
 }
 }else if(state==='world'){
 if(a==='ok')interact();
-else if(a==='no'){settingsOpen=true;setSel=0;}
+else if(a==='no')DPSettings.open();
 }else if(state==='wtalk'){
 if(a==='ok'&&talk){
 if(talk.i<talk.text.length)talk.i=talk.text.length;
@@ -201,11 +162,10 @@ cv.addEventListener('pointerdown',e=>{
 resumeAudio();
 if(e.pointerType==='touch'||e.pointerType==='pen')isTouch=true;
 const p=pt(e);
-if(settingsOpen){settingsPointer(p);return;}
+if(settingsOpen)return;
 if(hit(p,SETB.x,SETB.y,SETB.w,SETB.h)){
-settingsOpen=true;
-setSel=0;
 stick.a=false;
+DPSettings.open();
 return;
 }
 lastX=p.x;lastY=p.y;dragging=true;
