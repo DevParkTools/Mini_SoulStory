@@ -221,3 +221,4 @@ if(Number.isInteger(d.e)){foeDone=d.e;vCheck();}
 end(r){clearBullets();stick.a=false;sfx(r.win===false?'lose':'win');},
 exit(){stage=0;hp=maxHp;toTitle();}
 });
+DPRotate.button({css:'left:122px;top:15px',when:()=>!Duel.on&&!Duel.menu&&(state==='title'||settingsOpen)});

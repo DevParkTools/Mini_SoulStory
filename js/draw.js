@@ -584,7 +584,7 @@ ctx.globalAlpha=0.85;
 ctx.fillStyle='#f6efc0';
 setF(14);
 ctx.textAlign='center';
-ctx.fillText('기기를 가로로 돌리면 더 크게 즐길 수 있어요',320,68);
+
 ctx.textAlign='left';
 ctx.globalAlpha=1;
 }
